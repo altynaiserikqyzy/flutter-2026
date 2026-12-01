@@ -45,5 +45,11 @@ void main() {
 
       expect(() => User.fromJson(map), throwsA(isA<TypeError>()));
     });
+    test('throws TypeError when geo.lat is a double instead of String', () {
+      expect(
+        () => Geo.fromJson({'lat': -37.3159, 'lng': '81.1496'}),
+        throwsA(isA<TypeError>()),
+      );
+    });
   });
 }

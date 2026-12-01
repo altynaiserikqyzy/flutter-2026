@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/api/api_exception.dart';
-import 'user.dart';
-import 'user_detail_screen.dart';
+import '../settings/settings_model.dart';
+import '../settings/settings_screen.dart';
 import 'user_form_screen.dart';
 import 'users_model.dart';
-import '../settings/settings_screen.dart';
-import '../settings/settings_model.dart';
 import 'widgets/generic_error.dart';
 import 'widgets/loading_view.dart';
+import 'widgets/offline.dart';
+import 'widgets/offline_banner.dart';
 import 'widgets/request_failed.dart';
 import 'widgets/server_error.dart';
-import 'widgets/offline.dart';
+import 'widgets/user_list.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -49,13 +49,7 @@ class UsersScreen extends StatelessWidget {
     return switch (m.error) {
       null => Column(
         children: [
-          if (m.fromCache)
-            MaterialBanner(
-              content: const Text('Saved data · no connection'),
-              actions: [
-                TextButton(onPressed: m.load, child: const Text('Retry')),
-              ],
-            ),
+          if (m.fromCache) OfflineBanner(onRetry: m.load),
           Expanded(
             child: UserList(
               m.items
@@ -75,37 +69,5 @@ class UsersScreen extends StatelessWidget {
       ServerException(:final status) => ServerError(status, onRetry: m.load),
       BadResponseException() => const GenericError(),
     };
-  }
-}
-
-class UserList extends StatelessWidget {
-  const UserList(this.users, {super.key, required this.onRefresh});
-
-  final List<User> users;
-  final Future<void> Function() onRefresh;
-
-  @override
-  Widget build(BuildContext context) {
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      child: ListView.separated(
-        physics: const AlwaysScrollableScrollPhysics(),
-        itemCount: users.length,
-        separatorBuilder: (context, index) => const Divider(height: 1),
-        itemBuilder: (context, i) {
-          final u = users[i];
-          return ListTile(
-            title: Text(u.name),
-            subtitle: Text('${u.email}\n${u.address.city}'),
-            isThreeLine: true,
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => UserDetailScreen(user: u),
-              ),
-            ),
-          );
-        },
-      ),
-    );
   }
 }

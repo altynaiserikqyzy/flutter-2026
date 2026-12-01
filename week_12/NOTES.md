@@ -35,3 +35,5 @@ flutter run
 
 The token is never written to preferences or printed in logs. The detail screen's debug action copies it only after an explicit tap.
 In the old version of UsersModel that created its own repository internally, the Arrange step cannot be written because there is no constructor parameter to inject FakeUserRepository(fail: true).
+## Extracted Widgets vs Helper Methods
+A separate `StatelessWidget` class can have a `const` constructor, has its own rebuild scope so parent rebuilds don't recreate it, appears in Flutter DevTools, and can be tested in isolation — none of which a `_build...()` method can do.

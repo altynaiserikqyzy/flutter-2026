@@ -22,7 +22,8 @@ Future<void> main() async {
   final secureStore = SecureStore(const FlutterSecureStorage());
   final token = await secureStore.readToken();
   final api = ApiClient(Client(), secureStore);
-  final users = UsersModel(UserRepository(api, UsersCache()));
+  final UserRepository repo = HttpUserRepository(api, UsersCache());
+  final users = UsersModel(repo);
   unawaited(users.load());
   runApp(
     MultiProvider(

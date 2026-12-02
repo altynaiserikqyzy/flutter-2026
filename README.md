@@ -1,17 +1,26 @@
-# hello
+# Users — a Flutter REST client
 
-A new Flutter project.
+A multi-screen Flutter mobile application (`week_12/`) for browsing and managing user profiles from a REST API with offline JSON caching and secure token storage.
 
-## Getting Started
+| ![list](docs/list.png) | ![offline](docs/offline.png) |
+|---|---|
 
-This project is a starting point for a Flutter application.
+## Run it
+    cd week_12
+    flutter pub get
+    flutter run --dart-define=USE_FAKES=true        # no network needed
+    flutter run --dart-define-from-file=env/prod.json
 
-A few resources to get you started if this is your first Flutter project:
+Release APK (arm64): see **Releases** → `v1.0.1` (`Users v1.0.1 (1.0.1+2)`) — install on any Android phone.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Architecture (five lines)
+- `week_12/lib/features/<name>/` — screen, ChangeNotifier, repository, per feature (`users`, `settings`, `auth`)
+- `week_12/lib/core/api/` — ApiClient: `Uri.https`, 10 s timeout, sealed `ApiException`
+- repositories behind `UserRepository` interface; `FakeUserRepository` for tests and demo mode
+- storage: `SharedPreferencesAsync` (settings), `FlutterSecureStorage` (auth token), local `users.json` file cache
+- `flutter test`: 10 tests — models, error mapping, offline cache fallback, and widget tests
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Team
+| Area | Owner | Reviewer |
+|---|---|---|
+| Users, Offline Cache & Release (`kz.altynai.users`) | Altynai Rgalbekova | Self / Course Peer |

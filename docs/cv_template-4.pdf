@@ -1,0 +1,68 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CV — Practice 15: Interview Day
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{resume}
+
+\usepackage[left=0.75in,top=0.6in,right=0.75in,bottom=0.6in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+%----------------------------------------------------------------------------------------
+%	USER INFO
+%----------------------------------------------------------------------------------------
+
+\name{Altynai Rgalbekova}
+\address{Almaty, Kazakhstan $\cdot$ +7 (747) 700-4506 \\ 
+\href{mailto:altynaiserikqyzyy@gmail.com}{altynaiserikqyzyy@gmail.com} $\cdot$ 
+\href{https://github.com/altynaiserikqyzy}{github.com/altynaiserikqyzy} $\cdot$ 
+\href{https://www.linkedin.com/in/altynaiserikqyzy}{linkedin.com/in/altynaiserikqyzy}}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries\color{black}Mobile (Flutter) \& Java Backend Developer}
+\end{center}
+
+%----------------------------------------------------------------------------------------
+%	SKILLS
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Skills}
+
+\begin{tabular}{ @{} >{\bfseries}l @{\hspace{5ex}} l }
+Mobile (Core) & Flutter, Dart, Provider, REST API (http, JSON), shared\_preferences, \\
+              & flutter\_secure\_storage, Unit \& Widget Tests, Signed Android Release APK \\
+Backend \& Web & Java (17/21), Spring Boot, Spring Data JPA, Hibernate, PostgreSQL, Flyway, React, TypeScript \\
+Tools         & Git, Docker, Postman, Linux/Unix CLI \\
+Learning      & Kubernetes, RabbitMQ, Redis, Angular, Prometheus, Grafana \\
+\end{tabular}
+
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Education}
+
+{\bf Kazakh-British Technical University (KBTU)} \hfill {\em 2024 -- 2028} \\ 
+Bachelor's Degree in Information Systems
+
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%	PROJECTS
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Projects}
+
+\textbf{Users App --- Flutter.} Multi-screen REST API client for browsing and managing user profiles with Provider state management, local JSON offline cache, shared\_preferences settings, secure token storage, 10 unit/widget tests, and a signed arm64 release APK (v1.0.1). \href{https://github.com/altynaiserikqyzy/flutter-2026}{\texttt{github.com/altynaiserikqyzy/flutter-2026}}
+
+\vspace{6pt}
+
+\textbf{Banking Backend Platform --- Java / Spring Boot.} Microservices backend with client-account, core-banking, payment, and file services implementing REST APIs, PostgreSQL persistence, balance management, PDF report generation, and Docker deployment. \href{https://gitlab.com/altynaiserikqyzy-group}{\texttt{gitlab.com/altynaiserikqyzy-group}}
+
+\end{rSection}
+
+\end{document}

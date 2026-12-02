@@ -1,14 +1,17 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/env.dart';
 import '../auth/auth_model.dart';
 import '../users/users_model.dart';
+import 'about_screen.dart';
 import 'settings_model.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -20,15 +23,59 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   final _picker = ImagePicker();
   String? _photoPath;
+  String? _debugHost;
+
   @override
   void initState() {
     super.initState();
-    _readPhoto();
+    _readPrefs();
   }
 
-  Future<void> _readPhoto() async {
-    final path = await SharedPreferencesAsync().getString('avatarPath');
-    if (mounted) setState(() => _photoPath = path);
+  Future<void> _readPrefs() async {
+    final prefs = SharedPreferencesAsync();
+    final path = await prefs.getString('avatarPath');
+    final host = kDebugMode ? await prefs.getString('debugApiHost') : null;
+    if (mounted) {
+      setState(() {
+        _photoPath = path;
+        _debugHost = host;
+      });
+    }
+  }
+
+  Future<void> _pickDebugHost() async {
+    const hosts = [
+      'jsonplaceholder.typicode.com',
+      '10.0.2.2:8080',
+      'example.invalid',
+    ];
+    final selected = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Developer: API host'),
+        children: [
+          ...hosts.map(
+            (h) => SimpleDialogOption(
+              onPressed: () => Navigator.pop(context, h),
+              child: Text(h),
+            ),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, ''),
+            child: const Text('Reset to Env.host (${Env.host})'),
+          ),
+        ],
+      ),
+    );
+    if (selected == null || !mounted) return;
+    final prefs = SharedPreferencesAsync();
+    if (selected.isEmpty) {
+      await prefs.remove('debugApiHost');
+      setState(() => _debugHost = null);
+    } else {
+      await prefs.setString('debugApiHost', selected);
+      setState(() => _debugHost = selected);
+    }
   }
 
   Future<void> _choose(ImageSource source) async {
@@ -158,6 +205,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ],
               onChanged: settings.setCity,
+            ),
+          ),
+          if (kDebugMode)
+            ListTile(
+              leading: const Icon(Icons.developer_mode),
+              title: const Text('Developer: API host'),
+              subtitle: Text(_debugHost ?? Env.host),
+              onTap: _pickDebugHost,
+            ),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => AboutScreen(hostOverride: _debugHost),
+              ),
             ),
           ),
           ListTile(
